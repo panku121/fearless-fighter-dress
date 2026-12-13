@@ -10,6 +10,13 @@ mobileNumberInput.addEventListener("input", () => {
   mobileNumberInput.value = digitsOnly.slice(0, 10);
 });
 
+const nameOnTShirtInput = document.getElementById("nameOnTShirt");
+nameOnTShirtInput.addEventListener("input", () => {
+  const { selectionStart, selectionEnd } = nameOnTShirtInput;
+  nameOnTShirtInput.value = nameOnTShirtInput.value.toUpperCase();
+  nameOnTShirtInput.setSelectionRange(selectionStart, selectionEnd);
+});
+
 numberOnTShirtInput.addEventListener("input", () => {
   const digitsOnly = numberOnTShirtInput.value.replace(/\D/g, "");
   numberOnTShirtInput.value = digitsOnly.slice(0, 3);
