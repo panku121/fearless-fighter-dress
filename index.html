@@ -5,12 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fearless Fighter T-Shirt Form</title>
     <style>
+        html {
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
         body {
             font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: flex-start;
             min-height: 100vh;
+            min-height: 100dvh;
             margin: 0;
             padding: 24px 15px 40px;
             box-sizing: border-box;
@@ -20,10 +25,17 @@
             animation: glowShift 10s ease infinite;
             position: relative;
             overflow-x: hidden;
+            overscroll-behavior: none;
         }
-        body::before {
-            content: "";
+        .lightning {
             position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .lightning::before {
+            content: "";
+            position: absolute;
             inset: -20%;
             pointer-events: none;
             background:
@@ -201,13 +213,14 @@
                 font-size: 0.85rem;
             }
             input[type="text"], input[type="number"], select, .submit-btn {
-                font-size: 0.9rem;
+                font-size: 16px;
                 padding: 8px;
             }
         }
     </style>
 </head>
 <body>
+<div class="lightning" aria-hidden="true"></div>
 
 <div class="form-container">
     <img src="./logo.png" alt="Fearless Fighter logo" class="logo">
@@ -235,7 +248,7 @@
         <div class="form-group">
             <label for="tShirtSize">टी-शर्ट साइज</label>
             <select id="tShirtSize" name="tShirtSize" required>
-                <option value="">चुनें</option>
+                <option value="" selected disabled hidden>चुनें</option>
                 <option value="Small-36">S (36)</option>
                 <option value="Medium-38">M (38)</option>
                 <option value="Large-40">L (40)</option>
@@ -249,7 +262,7 @@
             <div class="form-group">
                 <label for="sleeveType">बाजू की लंबाई</label>
                 <select id="sleeveType" name="sleeveType" required>
-                    <option value="">चुनें</option>
+                    <option value="" selected disabled hidden>चुनें</option>
                     <option value="Half Sleeve">आधी बाजू</option>
                     <option value="Full Sleeve">पूरी बाजू</option>
                 </select>
@@ -257,7 +270,7 @@
             <div class="form-group">
                 <label for="wantLower">लोअर लेना है?</label>
                 <select id="wantLower" name="wantLower" required>
-                    <option value="">चुनें</option>
+                    <option value="" selected disabled hidden>चुनें</option>
                     <option value="No">नहीं</option>
                     <option value="Yes">हाँ</option>
                 </select>
