@@ -5,10 +5,6 @@ const loader = document.getElementById("loader");
 const submitButton = form.querySelector('button[type="submit"]');
 const mobileNumberInput = document.getElementById("mobileNumber");
 const numberOnTShirtInput = document.getElementById("numberOnTShirt");
-const wantLowerSelect = document.getElementById("wantLower");
-const lowerSizeGroup = document.getElementById("lowerSizeGroup");
-const lowerSizeSelect = document.getElementById("lowerSize");
-
 mobileNumberInput.addEventListener("input", () => {
   const digitsOnly = mobileNumberInput.value.replace(/\D/g, "");
   mobileNumberInput.value = digitsOnly.slice(0, 10);
@@ -19,19 +15,6 @@ numberOnTShirtInput.addEventListener("input", () => {
   numberOnTShirtInput.value = digitsOnly.slice(0, 3);
 });
 
-function syncLowerSize() {
-  const wantsLower = wantLowerSelect.value === "Yes";
-  lowerSizeGroup.hidden = !wantsLower;
-  lowerSizeSelect.disabled = !wantsLower;
-  lowerSizeSelect.required = wantsLower;
-  if (!wantsLower) {
-    lowerSizeSelect.value = "";
-  }
-}
-
-wantLowerSelect.addEventListener("change", syncLowerSize);
-syncLowerSize();
-
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -39,12 +22,6 @@ form.addEventListener("submit", (e) => {
   if (!indianMobileRegex.test(mobileNumberInput.value)) {
     alert("सही 10 अंकों का मोबाइल नंबर डालें।");
     mobileNumberInput.focus();
-    return;
-  }
-
-  if (wantLowerSelect.value === "Yes" && !lowerSizeSelect.value) {
-    alert("लोअर साइज चुनें।");
-    lowerSizeSelect.focus();
     return;
   }
 
